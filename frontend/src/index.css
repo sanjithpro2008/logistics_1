@@ -1,0 +1,169 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #f6f0ef;
+  color: #1b1a30;
+}
+
+/* Trucks driving across the launch screen */
+.ll-drive {
+  animation-name: ll-drive;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+@keyframes ll-drive {
+  from {
+    transform: translateX(-400px);
+  }
+  to {
+    transform: translateX(2000px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ll-drive {
+    animation: none !important;
+  }
+}
+
+/* Entrance animations ("backwards" so no transform stays behind and pop-ups keep working) */
+.ll-rise {
+  animation: ll-rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+@keyframes ll-rise {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+}
+.ll-sunrise {
+  animation: ll-sunrise 2.4s ease-out backwards;
+}
+@keyframes ll-sunrise {
+  from {
+    opacity: 0.3;
+    transform: translateY(160px);
+  }
+}
+.ll-cloud {
+  animation: ll-cloud 30s ease-in-out infinite alternate;
+}
+@keyframes ll-cloud {
+  from {
+    transform: translateX(-80px);
+  }
+  to {
+    transform: translateX(140px);
+  }
+}
+
+/* Console pages: sections rise in one after another */
+.ll-page .animate-fade-in > *:not(.fixed) {
+  animation: ll-rise 0.55s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+.ll-page .animate-fade-in > *:not(.fixed):nth-child(2) {
+  animation-delay: 0.08s;
+}
+.ll-page .animate-fade-in > *:not(.fixed):nth-child(3) {
+  animation-delay: 0.16s;
+}
+.ll-page .animate-fade-in > *:not(.fixed):nth-child(4) {
+  animation-delay: 0.24s;
+}
+.ll-page .animate-fade-in > *:not(.fixed):nth-child(n + 5) {
+  animation-delay: 0.32s;
+}
+
+/* Sunset wipe between the launch page and the consoles. Timings match PageTransition.tsx */
+.ll-wipe-in {
+  animation: ll-wipe-in 700ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes ll-wipe-in {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.ll-wipe-out {
+  animation: ll-wipe-out 600ms cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes ll-wipe-out {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+.ll-cross {
+  animation: ll-cross 1300ms cubic-bezier(0.4, 0.1, 0.6, 0.9) both;
+}
+@keyframes ll-cross {
+  from {
+    left: -30%;
+  }
+  to {
+    left: 105%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ll-rise,
+  .ll-sunrise,
+  .ll-cloud,
+  .ll-page .animate-fade-in > *:not(.fixed) {
+    animation: none !important;
+  }
+}
+
+/* Leaflet map sizing helpers */
+.leaflet-container {
+  /* keeps map layers underneath the sticky console header and pop-ups */
+  z-index: 0;
+  isolation: isolate;
+  width: 100%;
+  height: 100%;
+  background: #ece7e8;
+  font-family: inherit;
+}
+
+.leaflet-popup-content-wrapper {
+  border-radius: 12px;
+  box-shadow: 0 8px 24px -6px rgba(31, 33, 66, 0.18);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* Thin custom scrollbar */
+.scroll-thin::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-thin::-webkit-scrollbar-thumb {
+  background: #d3cacf;
+  border-radius: 9999px;
+}
+.scroll-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
